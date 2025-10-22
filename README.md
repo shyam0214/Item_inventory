@@ -6,40 +6,51 @@
     
 * After a user requests a hold on an order, the admin reviews and approves the items individually. Only items with hold-request statuses can be approved: on-hold-request items become on-hold, second-hold-request items become second-hold, and third-hold-request items become third-hold. Items with any other status are not eligible for approval.
 
----
 
-## ✅ Task Scope & Requirements
-- [ ] Use provided sample JSON data (inventories, users, orders, order items)
-- [ ] Implement status management logic for these APIs:
-  - [ ] **/request-hold** – Update inventory statuses on user hold requests; respect conflicts and hold limits
-  - [ ] **/remove-order-item** – Recalculate statuses when an inventory is removed; update conflicting orders
-  - [ ] **/update-order** – Update statuses when admin changes pickup/return dates; prevent conflicts with confirmed orders
-  - [ ] **/confirm-order** – Validate availability and conflicts before confirming; update statuses of all affected inventories
+⚙️ Key Features / API Endpoints
+1. /request-hold
 
----
+Triggered when a user requests a hold for an order.
 
-## ✅ Acceptance Criteria
-- [ ] All four API flows (/request-hold, /remove-order-item, /update-order, /confirm-order) implemented correctly
-- [ ] Order item and order statuses update accurately based on conflicts
-- [ ] Order update API prevents modification when conflicts exist with confirmed orders
-- [ ] Order confirmation validates availability and conflicts before finalizing
-- [ ] Removing an order item correctly updates or restores related statuses in other orders
-- [ ] Conflict detection and status recalculation logic is modular, reusable, and tested
-- [ ] Code follows folder naming conventions, file length limit, and structure rules
-- [ ] Adequate error handling and logging added for debugging
+Checks for conflicting orders (overlapping pickup-return dates).
 
----
+Supports up to 3 hold requests per inventory:
 
-## ✅ Logic Explanation
+on-hold-request → on-hold
 
-- Kindly refer to the document below for a detailed overview of the entire flow:-
-Project overview
----
+second-hold-request → second-hold
 
-## 🚀 Delivery
-- [ ] Create a **private GitHub repo** and share access with: **pratik@saeculumsolutions.com**, **malhar.prajapati@saeculumsolutions.com**
-- [ ] Or create a **public repo** and share the URL
----
+third-hold-request → third-hold
+
+If more than 3 requests → inventory marked as unavailable.
+
+2. /remove-order-item
+
+Removes an item from an existing order.
+
+Automatically recalculates inventory and order statuses for other conflicting orders.
+
+Restores item availability when applicable.
+
+3. /update-order
+
+Updates pickup or return dates.
+
+Prevents updates if there are conflicts with confirmed orders.
+
+Revalidates item status after date modification.
+
+4. /confirm-order
+
+Admin API to confirm an order.
+
+Validates:
+
+No conflicts with other confirmed orders.
+
+All items are in a valid hold state.
+
+Once confirmed, inventories are locked until return date.
 
 
 ## 🛠️ Project Setup
